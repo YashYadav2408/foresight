@@ -1,0 +1,7 @@
+{
+  "baseline_wape": 0.8656,
+  "test_weeks": 12,
+  "test_period_start": "2011-09-12 00:00:00",
+  "test_period_end": "2011-11-28 00:00:00",
+  "notes": "Seasonal-naive (same week last year). Final partial week excluded. High error driven by ~35% YoY demand decline in Nov-Dec (2010 vs 2011) and undetected SKU discontinuation (e.g. SKU 22502)."
+}
