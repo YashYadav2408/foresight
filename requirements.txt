@@ -1,0 +1,13 @@
+pandas
+numpy
+openpyxl
+matplotlib
+plotly
+scikit-learn
+lightgbm
+statsmodels
+streamlit
+fastapi
+uvicorn
+holidays
+jupyter
