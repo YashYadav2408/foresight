@@ -1,6 +1,5 @@
 pandas
 numpy
-openpyxl
 matplotlib
 plotly
 scikit-learn
@@ -11,3 +10,5 @@ fastapi
 uvicorn
 holidays
 jupyter
+joblib
+openpyxl
