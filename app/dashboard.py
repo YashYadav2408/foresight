@@ -68,6 +68,7 @@ tab_overview, tab_detail, tab_method = st.tabs(["📊 Overview", "🔎 SKU Detai
 # TAB 1: Overview
 # ---------------------------------------------------------------------------
 with tab_overview:
+    st.caption("📌 Data reflects a fixed historical snapshot as of the last pipeline run — see the Methodology tab for details on refresh cadence.")
     st.markdown("### 🔍 Filters")
     fcol1, fcol2 = st.columns(2)
     with fcol1:
@@ -261,11 +262,29 @@ before restock arrives) or **Overstock Risk** (more than 8 weeks of stock on han
         st.plotly_chart(fig4, use_container_width=True)
 
     st.markdown("""
-**Note on data:** Sales figures are real historical transactions (UCI Online Retail II dataset).
-Inventory levels, unit costs, product categories, and promotional flags are not present in the
-source data and were synthesized using documented, defensible assumptions for the purposes of
-this exercise — see the full Data Quality & EDA memo in the project repository for details.
-    """)
+    **Note on data:** Sales figures are real historical transactions (UCI Online Retail II dataset).
+    Inventory levels, unit costs, product categories, and promotional flags are not present in the
+    source data and were synthesized using documented, defensible assumptions for the purposes of
+    this exercise — see the full Data Quality & EDA memo in the project repository for details.
+        """)
+
+    st.markdown("---")
+    st.markdown("### 🚧 Limitations & Next Steps")
+    st.markdown("""
+    This dashboard currently reflects a **fixed historical snapshot** — forecasts and risk scores
+    are computed once and stored, not recalculated live as new sales happen. In a production setting,
+    the natural next steps would be:
+
+    - **Scheduled refresh**: run the data pipeline nightly/weekly so `sales_daily` and inventory
+      snapshots stay current, and forecasts update automatically.
+    - **Model retraining cadence**: retrain the LightGBM model periodically (e.g. monthly) as new
+      data accumulates, rather than relying on a single static training run.
+    - **Live inventory feed**: replace the simulated inventory data with a real feed from a
+      warehouse management system, if one existed.
+
+    These are infrastructure additions beyond the scope of this exercise, which focuses on
+    proving out the forecasting and risk-scoring *methodology* end-to-end.
+        """)
 
 st.markdown("---")
 st.caption("FORESIGHT | Data: Online Retail II (adapted) · Model: LightGBM, rolling-origin backtested · Built for NorthBay Living")
