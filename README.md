@@ -9,11 +9,13 @@ quantified financial impact.
 **🔗 Live Dashboard:** https://foresight-kczcy344iwakkequpiwz4j.streamlit.app/
 
 ## Problem
+
 NorthBay Living currently plans inventory on gut feel across ~200 SKUs. This leads to lost
 sales from stockouts and locked-up capital from overstocking. This project answers three
-questions: How much will we sell next few weeks? What's about to run out? What's overstocked?
+questions: How much will we sell in the next few weeks? What's about to run out? What's overstocked?
 
 ## Data
+
 Source: [UCI Online Retail II dataset](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 — ~1.07M real transactions from a UK-based online gift-ware retailer (Dec 2009–Dec 2011).
 
@@ -23,9 +25,10 @@ present in the source data and were **synthesized using documented, defensible a
 Full details in [`reports/data_quality_eda_memo.md`](reports/data_quality_eda_memo.md).
 
 ## Approach
+
 1. **Data pipeline** (`src/pipeline.py`) — cleans raw transactions, builds 4 analysis-ready
    tables: `sales_daily`, `sku_master`, `calendar`, `inventory_snapshots`
-2. **EDA** — identified real seasonality (Nov-Dec Christmas peak), an outlier SKU, and revenue
+2. **EDA** — identified real seasonality (Nov–Dec Christmas peak), an outlier SKU, and revenue
    concentration patterns. See [`reports/data_quality_eda_memo.md`](reports/data_quality_eda_memo.md)
 3. **Baseline model** — seasonal-naive ("same week last year"), WAPE = 0.866
 4. **Forecast model** — LightGBM with lag/rolling/calendar features, evaluated via
@@ -37,23 +40,26 @@ Full details in [`reports/data_quality_eda_memo.md`](reports/data_quality_eda_me
    explainer
 
 ## Results
+
 - 179 SKUs scored: 139 Healthy, 29 Stockout Risk, 11 Overstock Risk
 - £30,385 in potential lost sales (stockout) + £11,265 in tied-up capital (overstock) identified
 - Model beats baseline in 3 of 4 backtest folds
 
 ## Tech Stack
+
 Python, pandas, numpy, LightGBM, scikit-learn, Streamlit, Plotly, holidays
 
 ## Project Structure
-foresight/
-├── data/               # raw + processed data (raw xlsx excluded, see below)
-├── notebooks/          # exploration & analysis scripts (numbered, run in order)
-├── src/pipeline.py     # single reproducible pipeline: raw data → 4 clean tables
-├── app/dashboard.py    # Streamlit dashboard
-├── reports/            # EDA memo, charts, backtest results
-└── requirements.txt
+
+- `data/` — raw + processed data (raw xlsx excluded, see below)
+- `notebooks/` — exploration & analysis scripts (numbered, run in order)
+- `src/pipeline.py` — single reproducible pipeline: raw data → 4 clean tables
+- `app/dashboard.py` — Streamlit dashboard
+- `reports/` — EDA memo, charts, backtest results
+- `requirements.txt` — Python dependencies
 
 ## How to Run Locally
+
 1. Clone this repo
 2. Download `online_retail_II.xlsx` from the
    [UCI source](https://archive.ics.uci.edu/dataset/502/online+retail+ii) and place it in `data/`
@@ -65,11 +71,13 @@ foresight/
 6. Launch the dashboard: `streamlit run app/dashboard.py`
 
 ## Key Assumptions & Limitations
+
 - Sales figures are real; inventory, cost, category, and promo fields are synthesized
   (documented in the data-quality memo)
 - One outlier SKU (23843, a single-day bulk order) excluded from modelling
-- Dashboard reflects a static historical snapshot, not a live-updating system (see
+- Dashboard reflects a static historical snapshot, not a live-updating system (see the
   Methodology tab in the dashboard for productionization next steps)
 
 ## Author
+
 Yash Yadav — built as part of a data science internship project.
